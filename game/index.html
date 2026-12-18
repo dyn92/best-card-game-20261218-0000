@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall Duel — a three-lane card duel</title>
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<div id="viewport">
+  <div id="stage" aria-label="Emberfall Duel game table">
+    <div id="table-glow"></div>
+
+    <!-- Opponent strip -->
+    <header id="warden-strip">
+      <div class="hero-badge enemy" id="warden-badge" title="The Ash Warden">
+        <div class="hero-face" aria-hidden="true">♟</div>
+        <div class="hero-meta">
+          <div class="hero-name">ASH WARDEN</div>
+          <div class="hero-sub" id="warden-sub">keeper of the cold hearth</div>
+        </div>
+        <div class="hero-hp" id="warden-hp">20</div>
+      </div>
+      <div id="warden-hand" aria-label="Warden's hand (face down)"></div>
+      <div class="deck-pile" id="warden-deck" title="Warden's deck">▦<span>20</span></div>
+    </header>
+
+    <!-- Left rail: turn, energy, intent, log -->
+    <aside id="left-rail">
+      <div id="logo-mini">EMBERFALL<span>DUEL</span></div>
+      <div class="rail-box" id="turn-box">
+        <div class="rail-label">TURN</div>
+        <div id="turn-num">1</div>
+        <div id="phase-label">Your move</div>
+      </div>
+      <div class="rail-box" id="intent-box">
+        <div class="rail-label">WARDEN INTENT</div>
+        <div id="intent-text">The Warden watches.</div>
+      </div>
+      <div class="rail-box" id="log-box">
+        <div class="rail-label">DUEL LOG</div>
+        <ul id="log-list"></ul>
+      </div>
+    </aside>
+
+    <!-- The three lanes -->
+    <main id="lanes" aria-label="Three lanes: Ember, Tide and Thorn"></main>
+
+    <!-- Right rail: card detail + end turn -->
+    <aside id="right-rail">
+      <div class="rail-box" id="detail-box">
+        <div class="rail-label">CARD</div>
+        <div id="detail-body">Hover or tap a card.<br><br>
+          Match a card's suit to its lane to <b>Attune</b> it (+1/+1).<br><br>
+          Play two cards of one suit in a turn to <b>Kindle</b>: draw a card.</div>
+      </div>
+      <button id="end-turn" type="button">END TURN ⏎</button>
+      <div id="hint-bar">Click a card, then a lane.<br>Keys 1–7 select · Q W E lanes · Enter ends turn</div>
+      <div id="rail-buttons">
+        <button id="mute-btn" type="button" title="Sound on/off (M)">♪</button>
+        <button id="restart-btn" type="button" title="Restart duel (R)">↻ Restart</button>
+      </div>
+    </aside>
+
+    <!-- Player strip -->
+    <footer id="player-strip">
+      <div class="hero-badge player" id="player-badge" title="You, the Emberkeeper">
+        <div class="hero-face" aria-hidden="true">♞</div>
+        <div class="hero-meta">
+          <div class="hero-name">YOU · EMBERKEEPER</div>
+          <div class="hero-sub" id="energy-label">energy 3/3</div>
+          <div id="energy-pips" aria-hidden="true"></div>
+        </div>
+        <div class="hero-hp" id="player-hp">20</div>
+      </div>
+      <div id="player-hand" aria-label="Your hand"></div>
+      <div class="deck-pile" id="player-deck" title="Your deck">▦<span>20</span></div>
+    </footer>
+
+    <div id="banner" aria-live="polite"></div>
+    <div id="floaters" aria-hidden="true"></div>
+    <div id="particles" aria-hidden="true"></div>
+
+    <!-- Title screen -->
+    <section id="title-screen" class="overlay">
+      <div class="title-suits" aria-hidden="true"><span class="suit-ember">▲</span><span class="suit-tide">●</span><span class="suit-thorn">◆</span></div>
+      <h1>EMBERFALL<br><span>DUEL</span></h1>
+      <p class="tagline">A three-lane card duel against the Ash Warden.<br>
+      Attune suits to lanes, kindle combos, and burn the cold hearth down.</p>
+      <div class="title-cards" id="title-cards" aria-hidden="true"></div>
+      <div class="difficulty-row">
+        <button type="button" class="diff-btn" data-diff="story">STORY<small>Warden 16 ♥</small></button>
+        <button type="button" class="diff-btn primary" data-diff="duel">DUEL<small>Warden 19 ♥</small></button>
+        <button type="button" class="diff-btn" data-diff="inferno">INFERNO<small>Warden 23 ♥ · sharper AI</small></button>
+      </div>
+      <p class="howto">🖱 Click a card, then a lane &nbsp;·&nbsp; ⌨ 1–7 select · Q W E play · Enter end turn · R restart · M mute<br>
+      Creatures strike at the end of your turn — from the turn after they arrive, unless <b>Swift</b>. An empty lane means the hero takes the hit, unless a <b>Guard</b> stands in the way.</p>
+    </section>
+
+    <!-- End screen -->
+    <section id="end-screen" class="overlay hidden">
+      <div id="end-emblem" aria-hidden="true">▲</div>
+      <h1 id="end-title">VICTORY</h1>
+      <p id="end-flavour">The hearth roars again.</p>
+      <div id="end-stats"></div>
+      <div class="difficulty-row">
+        <button type="button" class="diff-btn primary" id="again-btn">DUEL AGAIN<small>same difficulty</small></button>
+        <button type="button" class="diff-btn" id="title-btn">TITLE<small>choose difficulty</small></button>
+      </div>
+    </section>
+
+    <p id="status" role="status" aria-live="polite"></p>
+  </div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
